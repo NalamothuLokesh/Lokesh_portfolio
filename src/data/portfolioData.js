@@ -361,7 +361,7 @@ export const PROJECTS = [
       'Cloud Deployment',
     ],
     githubUrl: 'https://github.com/NalamothuLokesh/SupportBridge',
-    liveUrl: null,
+    liveUrl: 'https:supportbridge.streamlit.app/',
     problem:
       'Manual ticket triage creates bottlenecks for support teams, delaying critical incidents and violating customer SLAs.',
     solution:
