@@ -18,7 +18,7 @@ export const PROFILE = {
     institution: 'Malla Reddy University',
     location: 'Hyderabad, India',
     period: '2023 – Present',
-    cgpa: '8.1+ / 10',
+    cgpa: '8.10+ / 10',
     coursework: [
       'Data Structures & Algorithms',
       'Database Management Systems',
