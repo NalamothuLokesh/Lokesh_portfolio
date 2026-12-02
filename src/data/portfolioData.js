@@ -7,7 +7,7 @@ export const PROFILE = {
     'Architecting production MERN & Spring Boot backends, multi-agent AI workflows, and cloud-deployed systems with clean engineering discipline.',
   availability: 'Available for SWE & Full-Stack Roles',
   location: 'Hyderabad, Telangana, India',
-  email: 'lokeshchowdarynalamothu89@gmail.com',
+  email: 'lokeshnalamothu89@gmail.com',
   phone: '+91-9490948789',
   githubUsername: 'NalamothuLokesh',
   githubUrl: 'https://github.com/NalamothuLokesh',
