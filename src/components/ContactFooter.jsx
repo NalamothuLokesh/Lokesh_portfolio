@@ -6,7 +6,6 @@ import {
   Copy,
   Github,
   Linkedin,
-  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -23,7 +22,6 @@ export default function ContactFooter({ onNotify }) {
     message: '',
   });
   const [errors, setErrors] = useState({});
-  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -49,10 +47,18 @@ export default function ContactFooter({ onNotify }) {
     return next;
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (isSending) return;
+  const buildMailParams = () => {
+    const mailSubject = encodeURIComponent(
+      form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`
+    );
+    const mailBody = encodeURIComponent(
+      `Hi Lokesh,\n\n${form.message.trim()}\n\n— ${form.name.trim()} (${form.email.trim()})`
+    );
+    return { mailSubject, mailBody };
+  };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -61,46 +67,16 @@ export default function ContactFooter({ onNotify }) {
     }
 
     setErrors({});
-    setIsSending(true);
+    const { mailSubject, mailBody } = buildMailParams();
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      PROFILE.email
+    )}&su=${mailSubject}&body=${mailBody}`;
 
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`,
-          message: form.message.trim(),
-          _subject: form.subject.trim()
-            ? `[lokeshs.cv] ${form.subject.trim()}`
-            : `[lokeshs.cv] New message from ${form.name.trim()}`,
-          _replyto: form.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok || (data.success !== 'true' && data.success !== true)) {
-        throw new Error(data.message || 'Unable to send message right now.');
-      }
-
-      setSubmitted(true);
-      setForm({ name: '', email: '', subject: '', message: '' });
-      onNotify('Message sent directly to Lokesh! Check your inbox for confirmation.');
-      setTimeout(() => setSubmitted(false), 5000);
-    } catch {
-      onNotify(
-        'Could not send automatically. Please use Copy Email or try again in a moment.',
-        'error'
-      );
-    } finally {
-      setIsSending(false);
-    }
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
+    setForm({ name: '', email: '', subject: '', message: '' });
+    onNotify('Opening Gmail compose with your message pre-filled.');
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -304,28 +280,28 @@ export default function ContactFooter({ onNotify }) {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="text-xs text-slate-500 dark:text-slate-400">
-                  {submitted
-                    ? 'Message delivered! Lokesh will reply shortly.'
-                    : 'Responds within 24 hours.'}
-                </span>
+                <div className="text-xs text-slate-500 dark:text-slate-400">
+                  <span>
+                    {submitted
+                      ? 'Gmail compose opened in a new tab.'
+                      : 'Opens Gmail with your message pre-filled · '}
+                  </span>
+                  {!submitted && (
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="text-cyan-600 dark:text-cyan-400 hover:underline"
+                    >
+                      Use default mail app
+                    </a>
+                  )}
+                </div>
 
                 <button
                   type="submit"
-                  disabled={isSending}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:brightness-110 transition-all shadow-md shadow-cyan-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:brightness-110 transition-all shadow-md shadow-cyan-500/20"
                 >
-                  {isSending ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Sending...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="w-4 h-4" />
-                      <span>Send Message</span>
-                    </>
-                  )}
+                  <Send className="w-4 h-4" />
+                  <span>Send via Gmail</span>
                 </button>
               </div>
             </form>
