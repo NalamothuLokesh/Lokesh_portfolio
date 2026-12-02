@@ -93,7 +93,7 @@ export default function ResumeSection({ isModalOpen, onOpenModal, onCloseModal }
             <div className="mt-8 pt-5 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row gap-3">
               <a
                 href={PROFILE.resumePath}
-                download="Lokesh_Nalamothu_Resume.pdf"
+                download="Lokesh_Resume.pdf"
                 className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:brightness-110 transition-all shadow-md shadow-cyan-500/20"
               >
                 <Download className="w-4 h-4" />
