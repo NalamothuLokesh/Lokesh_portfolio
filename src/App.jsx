@@ -22,9 +22,9 @@ const SECTION_IDS = [
 export default function App() {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('lokesh-portfolio-theme') || 'dark';
+      return localStorage.getItem('lokesh-portfolio-theme-v2') || 'light';
     }
-    return 'dark';
+    return 'light';
   });
 
   const [activeSection, setActiveSection] = useState('home');
@@ -38,7 +38,7 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('lokesh-portfolio-theme', theme);
+    localStorage.setItem('lokesh-portfolio-theme-v2', theme);
   }, [theme]);
 
   useEffect(() => {
