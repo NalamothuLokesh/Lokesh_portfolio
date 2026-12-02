@@ -18,7 +18,7 @@ import {
 import { CERTIFICATES, PROFILE } from '../data/portfolioData';
 
 const ROLE_PHRASES = [
-  'Full-Stack Software Engineer (MERN & Java)',
+  'Full-Stack Software Developer (MERN & Java)',
   'AI / ML & RAG Systems Builder',
   'Backend Architect & Group Lead',
   'Spring Boot & Cloud Developer',
@@ -180,14 +180,14 @@ export default function Hero({ onOpenResume }) {
           avatarUrl: userJson.avatar_url || ghData.avatarUrl,
           recentRepos: Array.isArray(reposJson)
             ? reposJson.slice(0, 4).map((r) => ({
-                name: r.name,
-                language: r.language || 'Code',
-                updated: new Date(r.updated_at).toLocaleDateString('en-US', {
-                  month: 'short',
-                  year: 'numeric',
-                }),
-                url: r.html_url,
-              }))
+              name: r.name,
+              language: r.language || 'Code',
+              updated: new Date(r.updated_at).toLocaleDateString('en-US', {
+                month: 'short',
+                year: 'numeric',
+              }),
+              url: r.html_url,
+            }))
             : ghData.recentRepos,
           liveFetched: true,
         });
@@ -358,11 +358,10 @@ export default function Hero({ onOpenResume }) {
                       key={tab.id}
                       type="button"
                       onClick={() => setActiveTab(tab.id)}
-                      className={`px-2.5 py-1 rounded-md transition-all ${
-                        activeTab === tab.id
+                      className={`px-2.5 py-1 rounded-md transition-all ${activeTab === tab.id
                           ? 'bg-white dark:bg-slate-950 text-cyan-600 dark:text-cyan-300 shadow-sm'
                           : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                      }`}
+                        }`}
                     >
                       {tab.label}
                     </button>
@@ -451,11 +450,10 @@ export default function Hero({ onOpenResume }) {
                             key={layer.id}
                             type="button"
                             onClick={() => setSelectedLayer(layer.id)}
-                            className={`text-left rounded-xl p-3 border transition-all ${
-                              active
+                            className={`text-left rounded-xl p-3 border transition-all ${active
                                 ? 'border-cyan-500/60 bg-cyan-500/10 shadow-sm'
                                 : 'border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/70 hover:border-slate-300 dark:hover:border-slate-700'
-                            }`}
+                              }`}
                           >
                             <Icon className="w-4 h-4 text-cyan-500 mb-1.5" />
                             <div className="font-display font-semibold text-xs text-slate-900 dark:text-white">
@@ -498,13 +496,12 @@ export default function Hero({ onOpenResume }) {
                       {TERMINAL_PRESETS[terminalCmd].map((line, i) => (
                         <p
                           key={i}
-                          className={`leading-relaxed break-words ${
-                            i === 0
+                          className={`leading-relaxed break-words ${i === 0
                               ? 'text-cyan-400 font-semibold'
                               : line.startsWith('✔')
-                              ? 'text-emerald-300'
-                              : 'text-slate-300'
-                          }`}
+                                ? 'text-emerald-300'
+                                : 'text-slate-300'
+                            }`}
                         >
                           {line}
                         </p>
@@ -517,11 +514,10 @@ export default function Hero({ onOpenResume }) {
                           key={cmd}
                           type="button"
                           onClick={() => setTerminalCmd(cmd)}
-                          className={`px-3 py-1.5 rounded-lg font-mono text-[11px] border transition-colors ${
-                            terminalCmd === cmd
+                          className={`px-3 py-1.5 rounded-lg font-mono text-[11px] border transition-colors ${terminalCmd === cmd
                               ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-600 dark:text-cyan-300'
                               : 'border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                          }`}
+                            }`}
                         >
                           ${cmd}
                         </button>
