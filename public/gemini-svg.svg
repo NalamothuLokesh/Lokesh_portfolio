@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-label="LN - Lokesh Nalamothu">
+  <defs>
+    
+    <mask id="ln-stencil-mask">
+      <rect width="600" height="420" fill="white" />
+      
+      <path d="M 288 188 L 288 265 L 274 265 C 282 242, 286 216, 288 188 Z" fill="black" />
+      
+      <path d="M 304 195 L 323 265 L 297 265 C 301 242, 303 218, 304 195 Z" fill="black" />
+      
+      <path d="M 398 112 L 424 112 L 424 252 L 398 205 Z" fill="black" />
+    </mask>
+  </defs>
+
+  
+  <g fill="currentColor" mask="url(#ln-stencil-mask)">
+    
+    <path d="
+      M 155 112 
+      L 238 112 
+      L 238 116 
+      C 221 118, 215 126, 215 144 
+      L 215 256 
+      C 246 256, 267 236, 283 192 
+      L 288 192 
+      L 284 262 
+      L 155 262 
+      L 155 258 
+      C 172 256, 178 248, 178 230 
+      L 178 144 
+      C 178 126, 172 118, 155 116 
+      Z" />
+
+    
+    <path d="
+      M 276 112 
+      L 342 112 
+      L 418 232 
+      L 418 144 
+      C 418 126, 412 118, 395 116 
+      L 395 112 
+      L 448 112 
+      L 448 116 
+      C 431 118, 425 126, 425 144 
+      L 425 262 
+      L 402 262 
+      L 306 136 
+      L 306 230 
+      C 306 248, 312 256, 329 258 
+      L 329 262 
+      L 276 262 
+      L 276 258 
+      C 293 256, 299 248, 299 230 
+      L 299 138 
+      C 293 125, 286 118, 276 116 
+      Z" />
+  </g>
+
+  
+  <text x="301" y="302" text-anchor="middle" fill="currentColor" font-family="&#39;Playfair Display&#39;, &#39;Bodoni MT&#39;, &#39;Didot&#39;, &#39;Times New Roman&#39;, Georgia, serif" font-weight="900" font-size="33" letter-spacing="-0.4">
+    Lokesh Nalamothu
+  </text>
+</svg>
