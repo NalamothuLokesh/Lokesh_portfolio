@@ -15,7 +15,7 @@ import {
   Sparkles,
   Terminal as TerminalIcon,
 } from 'lucide-react';
-import { CERTIFICATES, PROFILE } from '../data/portfolioData';
+import { CERTIFICATES, PROFILE, PROJECTS } from '../data/portfolioData';
 
 const ROLE_PHRASES = [
   'Full-Stack Software Developer (MERN & Java)',
@@ -119,83 +119,42 @@ const TERMINAL_PRESETS = {
     '✔ CodeSense        -> https://codesense-lake.vercel.app [ONLINE]',
     '✔ Risk Intelligence -> https://due-deligence-platform.vercel.app [ONLINE]',
     '✔ Smart ATS (SR&ATS)-> 6-Stage Kanban + MySQL RBAC [READY]',
-    '✔ Certificates Vault-> 7 verified credentials mounted at /certificates/',
+    `✔ Certificates Vault-> ${CERTIFICATES.length} verified credentials mounted at /certificates/`,
   ],
 };
+
+const FEATURED_TELEMETRY_PROJECTS = PROJECTS.slice(0, 4);
 
 export default function Hero({ onOpenResume }) {
   const [activeTab, setActiveTab] = useState('github');
   const [selectedLayer, setSelectedLayer] = useState('ai');
   const [terminalCmd, setTerminalCmd] = useState('whoami');
 
-  const [ghData, setGhData] = useState({
-    publicRepos: 10,
+  const [ghProfile, setGhProfile] = useState({
+    publicRepos: 11,
     avatarUrl: 'https://avatars.githubusercontent.com/u/176113253?v=4',
-    recentRepos: [
-      {
-        name: 'smart-recruitment-ats',
-        language: 'JavaScript',
-        updated: 'Nov 2026',
-        url: 'https://github.com/NalamothuLokesh/smart-recruitment-ats',
-      },
-      {
-        name: 'Codesense',
-        language: 'TypeScript',
-        updated: 'Oct 2026',
-        url: 'https://github.com/NalamothuLokesh/Codesense',
-      },
-      {
-        name: 'UrbanSpot',
-        language: 'JavaScript',
-        updated: 'Jun 2026',
-        url: 'https://github.com/NalamothuLokesh/UrbanSpot',
-      },
-      {
-        name: 'SupportBridge',
-        language: 'Python',
-        updated: 'Feb 2026',
-        url: 'https://github.com/NalamothuLokesh/SupportBridge',
-      },
-    ],
     liveFetched: false,
   });
 
   useEffect(() => {
     let cancelled = false;
-    async function fetchGitHubTelemetry() {
+    async function fetchGitHubProfile() {
       try {
-        const [userRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${PROFILE.githubUsername}`),
-          fetch(
-            `https://api.github.com/users/${PROFILE.githubUsername}/repos?per_page=6&sort=updated`
-          ),
-        ]);
-        if (!userRes.ok || !reposRes.ok) return;
+        const userRes = await fetch(`https://api.github.com/users/${PROFILE.githubUsername}`);
+        if (!userRes.ok) return;
         const userJson = await userRes.json();
-        const reposJson = await reposRes.json();
         if (cancelled) return;
 
-        setGhData({
-          publicRepos: userJson.public_repos ?? 10,
-          avatarUrl: userJson.avatar_url || ghData.avatarUrl,
-          recentRepos: Array.isArray(reposJson)
-            ? reposJson.slice(0, 4).map((r) => ({
-              name: r.name,
-              language: r.language || 'Code',
-              updated: new Date(r.updated_at).toLocaleDateString('en-US', {
-                month: 'short',
-                year: 'numeric',
-              }),
-              url: r.html_url,
-            }))
-            : ghData.recentRepos,
+        setGhProfile((prev) => ({
+          publicRepos: userJson.public_repos ?? prev.publicRepos,
+          avatarUrl: userJson.avatar_url || prev.avatarUrl,
           liveFetched: true,
-        });
+        }));
       } catch {
         // Silent fallback to pre-populated verified snapshot
       }
     }
-    fetchGitHubTelemetry();
+    fetchGitHubProfile();
     return () => {
       cancelled = true;
     };
@@ -350,7 +309,7 @@ export default function Hero({ onOpenResume }) {
 
                 <div className="flex items-center rounded-lg bg-slate-200/70 dark:bg-slate-800 p-0.5 text-[11px] font-medium">
                   {[
-                    { id: 'github', label: 'GitHub' },
+                    { id: 'github', label: 'Projects' },
                     { id: 'arch', label: 'Stack' },
                     { id: 'terminal', label: 'CLI' },
                   ].map((tab) => (
@@ -376,7 +335,7 @@ export default function Hero({ onOpenResume }) {
                     <div className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/75 p-3.5">
                       <div className="flex items-center gap-3">
                         <img
-                          src={ghData.avatarUrl}
+                          src={ghProfile.avatarUrl}
                           alt="Lokesh GitHub Avatar"
                           className="h-11 w-11 rounded-xl border border-cyan-500/40 object-cover"
                         />
@@ -387,11 +346,11 @@ export default function Hero({ onOpenResume }) {
                             </span>
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">
                               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                              {ghData.liveFetched ? 'LIVE' : 'SYNCED'}
+                              {ghProfile.liveFetched ? 'LIVE' : 'SYNCED'}
                             </span>
                           </div>
                           <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {ghData.publicRepos} Public Repositories · Java & MERN
+                            {ghProfile.publicRepos} Public Repositories · Java & MERN
                           </p>
                         </div>
                       </div>
@@ -408,27 +367,37 @@ export default function Hero({ onOpenResume }) {
 
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
-                        <span>Active Repositories</span>
-                        <span>Primary Lang</span>
-                      </div>
-                      {ghData.recentRepos.map((repo) => (
+                        <span>Featured Portfolio Builds</span>
                         <a
-                          key={repo.name}
-                          href={repo.url}
+                          href="#projects"
+                          className="text-cyan-600 dark:text-cyan-400 hover:underline normal-case"
+                        >
+                          All {PROJECTS.length} →
+                        </a>
+                      </div>
+                      {FEATURED_TELEMETRY_PROJECTS.map((project) => (
+                        <a
+                          key={project.id}
+                          href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
                           className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/80 dark:border-slate-800/90 bg-white/90 dark:bg-slate-950/70 px-3.5 py-2.5 hover:border-cyan-500/50 transition-all group"
                         >
                           <div className="min-w-0">
-                            <p className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 truncate group-hover:text-cyan-500 transition-colors">
-                              {repo.name}
-                            </p>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                              Updated {repo.updated}
+                            <div className="flex items-center gap-1.5">
+                              <p className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-100 truncate group-hover:text-cyan-500 transition-colors">
+                                {project.title}
+                              </p>
+                              {project.liveUrl && (
+                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" title="Live deployment available" />
+                              )}
+                            </div>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                              {project.architectureTag}
                             </p>
                           </div>
                           <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20 shrink-0">
-                            {repo.language}
+                            {project.categories[0]}
                           </span>
                         </a>
                       ))}
