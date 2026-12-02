@@ -6,6 +6,7 @@ import {
   Copy,
   Github,
   Linkedin,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -22,6 +23,7 @@ export default function ContactFooter({ onNotify }) {
     message: '',
   });
   const [errors, setErrors] = useState({});
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -47,8 +49,10 @@ export default function ContactFooter({ onNotify }) {
     return next;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
@@ -57,19 +61,46 @@ export default function ContactFooter({ onNotify }) {
     }
 
     setErrors({});
-    setSubmitted(true);
-    onNotify('Message validated! Opening your email client or saved locally.');
+    setIsSending(true);
 
-    const mailSubject = encodeURIComponent(
-      form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`
-    );
-    const mailBody = encodeURIComponent(
-      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
-    );
-    window.open(`mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`, '_blank');
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject.trim() || `Portfolio Inquiry from ${form.name.trim()}`,
+          message: form.message.trim(),
+          _subject: form.subject.trim()
+            ? `[lokeshs.cv] ${form.subject.trim()}`
+            : `[lokeshs.cv] New message from ${form.name.trim()}`,
+          _replyto: form.email.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
 
-    setForm({ name: '', email: '', subject: '', message: '' });
-    setTimeout(() => setSubmitted(false), 4000);
+      const data = await res.json();
+      if (!res.ok || (data.success !== 'true' && data.success !== true)) {
+        throw new Error(data.message || 'Unable to send message right now.');
+      }
+
+      setSubmitted(true);
+      setForm({ name: '', email: '', subject: '', message: '' });
+      onNotify('Message sent directly to Lokesh! Check your inbox for confirmation.');
+      setTimeout(() => setSubmitted(false), 5000);
+    } catch {
+      onNotify(
+        'Could not send automatically. Please use Copy Email or try again in a moment.',
+        'error'
+      );
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -275,16 +306,26 @@ export default function ContactFooter({ onNotify }) {
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="text-xs text-slate-500 dark:text-slate-400">
                   {submitted
-                    ? 'Thanks! Your email draft has been prepared.'
+                    ? 'Message delivered! Lokesh will reply shortly.'
                     : 'Responds within 24 hours.'}
                 </span>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:brightness-110 transition-all shadow-md shadow-cyan-500/20"
+                  disabled={isSending}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:brightness-110 transition-all shadow-md shadow-cyan-500/20 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
-                  <Send className="w-4 h-4" />
-                  <span>Send Message</span>
+                  {isSending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>
