@@ -102,7 +102,7 @@ const ARCH_LAYERS = [
 const TERMINAL_PRESETS = {
   whoami: [
     '$ whoami --verbose',
-    '> Lokesh Chowdary Nalamothu',
+    '> Lokesh Nalamothu',
     '> Role: Full-Stack Software Engineer (MERN & Java) | AI/ML Builder',
     '> Edu : B.Tech CSE @ Malla Reddy University (CGPA: 8.1+)',
     '> Loc : Hyderabad, Telangana, India',
@@ -202,7 +202,7 @@ export default function Hero({ onOpenResume }) {
             {/* Headline */}
             <div className="space-y-3">
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight leading-[1.08] text-slate-900 dark:text-white">
-                Lokesh Chowdary{' '}
+                Lokesh{' '}
                 <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-emerald-400 bg-clip-text text-transparent">
                   Nalamothu
                 </span>
