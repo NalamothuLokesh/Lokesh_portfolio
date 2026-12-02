@@ -93,7 +93,7 @@ export default function ResumeSection({ isModalOpen, onOpenModal, onCloseModal }
             <div className="mt-8 pt-5 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row gap-3">
               <a
                 href={PROFILE.resumePath}
-                download="Lokesh_Chowdary_Nalamothu_Resume.pdf"
+                download="Lokesh_Nalamothu_Resume.pdf"
                 className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 hover:brightness-110 transition-all shadow-md shadow-cyan-500/20"
               >
                 <Download className="w-4 h-4" />
@@ -138,7 +138,7 @@ export default function ResumeSection({ isModalOpen, onOpenModal, onCloseModal }
             <div className="flex-1 bg-slate-100 dark:bg-[#050811] p-2">
               <iframe
                 src={`${PROFILE.resumePath}#toolbar=0&navpanes=0`}
-                title="Lokesh Chowdary Nalamothu Resume PDF Preview"
+                title="Lokesh Nalamothu Resume PDF Preview"
                 className="w-full h-[440px] rounded-2xl bg-white"
               />
             </div>
@@ -182,7 +182,7 @@ export default function ResumeSection({ isModalOpen, onOpenModal, onCloseModal }
                 <div className="flex items-center gap-2">
                   <a
                     href={PROFILE.resumePath}
-                    download="Lokesh_Chowdary_Nalamothu_Resume.pdf"
+                    download="Lokesh_Nalamothu_Resume.pdf"
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950"
                   >
                     <Download className="w-3.5 h-3.5" />

@@ -1,5 +1,5 @@
 export const PROFILE = {
-  name: 'Lokesh Chowdary Nalamothu',
+  name: 'Lokesh Nalamothu',
   shortName: 'Lokesh Nalamothu',
   initials: 'LN',
   headline: 'Full-Stack Software Engineer (MERN & Java) | AI/ML Systems Builder',
