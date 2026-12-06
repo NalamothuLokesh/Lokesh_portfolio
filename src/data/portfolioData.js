@@ -11,7 +11,7 @@ export const PROFILE = {
   phone: '+91-9490948789',
   githubUsername: 'NalamothuLokesh',
   githubUrl: 'https://github.com/NalamothuLokesh',
-  linkedinUrl: 'https://www.linkedin.com/in/lokesh-chowdary-nalamothu-b8a389353',
+  linkedinUrl: 'https://www.linkedin.com/in/lokesh-nalamothu',
   resumePath: '/Lokesh_Resume.pdf',
   education: {
     degree: 'B.Tech in Computer Science and Engineering',
