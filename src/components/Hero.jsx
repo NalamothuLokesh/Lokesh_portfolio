@@ -245,8 +245,8 @@ export default function Hero({ onOpenResume }) {
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn Profile"
+                  rel="noopener noreferrer"
+                  aria-label="Lokesh Nalamothu LinkedIn Profile"
                   className="h-11 w-11 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/60 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:border-cyan-500/50 hover:text-cyan-500 transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />

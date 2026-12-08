@@ -165,7 +165,8 @@ export default function ContactFooter({ onNotify }) {
                 <a
                   href={PROFILE.linkedinUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label="Lokesh Nalamothu on LinkedIn"
                   className="group rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/85 dark:bg-slate-900/60 backdrop-blur-md p-5 hover:border-cyan-500/50 transition-all"
                 >
                   <div className="flex items-center justify-between mb-3">
@@ -175,8 +176,8 @@ export default function ContactFooter({ onNotify }) {
                   <p className="font-display font-bold text-base text-slate-900 dark:text-white">
                     LinkedIn
                   </p>
-                  <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Connect 1-on-1
+                  <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+                    @{PROFILE.linkedinHandle}
                   </p>
                 </a>
               </div>
@@ -327,7 +328,8 @@ export default function ContactFooter({ onNotify }) {
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+              aria-label="Lokesh Nalamothu LinkedIn Profile"
               className="hover:text-cyan-500 transition-colors"
             >
               LinkedIn
